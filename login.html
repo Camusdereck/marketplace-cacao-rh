@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="body_login">
+    <div class="register_header">
+    <a class="logo_link" href="/">
+        <img src="images/logo cacao rh (2).avif" alt="logo_Cacao_RH" class="logo_img">
+        <span class="logo_title">Marketplace_RH</span>
+    </a>
+</div>
+
+<div class="for_connexion_login">
+    <div class="form_card"> <div class="form_colonne_header">
+            <h1>Se connecter à la Marketplace_RH</h1>
+        </div>
+
+        <form action="" id="loginForm">
+            <div class="champ2">
+                <input type="email" id="login-email" placeholder="Adresse e-mail" required>
+                <div class="invalid-feedback">L'email est requis.</div>
+            </div>
+
+            <div class="champ2">
+                <input type="password" id="login-password" placeholder="Mot de passe" required>
+                <div class="invalid-feedback">Mot de passe requis.</div>
+            </div>
+
+            <button type="submit" class="login_btn">Se connecter</button>
+
+            <div class="login-options">
+                <a href="#" class="forgot-link">Mot de passe oublié ?</a>
+            </div>
+
+            <div class="trait_separateur"></div>
+
+            <div class="text-deja">
+                <a href="choix-inscription.html" class="create_account_btn">Créer un nouveau compte</a>
+            </div>
+        </form>
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+  
+  // On attache supabase à 'window' pour qu'il soit global et indestructible
+  window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  
+  console.log("Supabase est globalement prêt !");
+</script>
+<script src="auth.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

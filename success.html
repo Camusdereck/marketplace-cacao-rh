@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Merci pour votre achat - Cacao RH</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="success-container">
+        <h1>🎉 Paiement Confirmé !</h1>
+        <p>Merci de votre confiance. Votre outil RH est prêt.</p>
+        
+        <div class="download-box">
+            <p>Cliquez sur le bouton ci-dessous pour télécharger votre fichier :</p>
+            <a id="link-download" href="#" class="heor_btn1" download>Télécharger mon outil</a>
+        </div>
+
+        <br><br>
+        <a href="index.html">Retour à l'accueil</a>
+    </div>
+
+    <script>
+    window.onload = function() {
+        const achats = JSON.parse(localStorage.getItem('derniers_achats')) || [];
+        const container = document.querySelector('.download-box');
+
+        if (achats.length > 0) {
+            container.innerHTML = "<h3>Vos téléchargements :</h3>";
+            achats.forEach(item => {
+                container.innerHTML += `
+                    <div style="margin: 10px 0;">
+                        <p><strong>${item.nom}</strong></p>
+                        <a href="${item.fileUrl}" class="heor_btn1" target="_blank" download>
+                            Télécharger le fichier
+                        </a>
+                    </div><hr>`;
+            });
+        } else {
+            container.innerHTML = "<p>Aucun fichier à télécharger.</p>";
+        }
+    };
+</script>
+</body>
+</html>
