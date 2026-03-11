@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cacao Marketplace RH — La Boîte à Outils des RH</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="body">
+ 
+    <div id="top-annonces-bar" class="annonces-banner" style="display:none;">
+    <div class="banner-content">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span id="banner-text">Chargement de l'actualité...</span>
+        <button onclick="ouvrirAnnonceDetail()" class="btn-banner">En savoir plus</button>
+    </div>
+</div>
+    <!-- ================================================================
+         NAVBAR
+         ================================================================ -->
+    <nav class="navbar">
+        <div class="navbar_container">
+            <a class="logo_link" href="index.html">
+                <img src="images/logo cacao rh (2).avif" alt="Logo Cacao RH" class="logo_img">
+                <span class="logo_title">Marketplace_RH</span>
+            </a>
+
+            <ul class="nav_items" id="nav-auth-links">
+                <li class="nav_item">
+                    <a class="nav_link" href="minscrire.html">
+                        <i class="fa-solid fa-store"></i> Devenir prestataire
+                    </a>
+                </li>
+                <li class="nav_item">
+                    <a class="nav_link" href="favoris.html">
+                        <i class="fa-regular fa-heart"></i> Ma Sélection
+                    </a>
+                </li>
+                <li class="nav_item">
+                  <a href="mes-rdv.html" id="lien-mes-rdv" style="display:none;">Mes Rendez-vous</a>
+                </li>
+                <li class="nav_item">
+                    <a class="nav_link" href="login.html">Connexion</a>
+                </li>
+                <li class="nav_item">
+                    <a class="nav_link" href="register.html">Inscription</a>
+                </li>
+            </ul>
+
+            <a href="javascript:void(0);" class="menu_toggle_icon" id="mobile-menu-btn">
+                <i class="fa fa-bars" aria-hidden="true"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main class="legal_wrapper">
+    <section class="hero_legal">
+        <h1>Contactez-nous</h1>
+        <p>Une question ? Une suggestion ? Notre équipe vous répond sous 24h.</p>
+    </section>
+
+    <div class="contact_container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; margin-top: 40px;">
+        
+        <div class="contact_form_box" style="background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.05);">
+            <form id="form-contact">
+                <div class="input_group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold;">Nom complet</label>
+                    <input type="text" id="contact-name" placeholder="Votre nom" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <div class="input_group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold;">Email</label>
+                    <input type="email" id="contact-email" placeholder="votre@email.com" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;">
+                </div>
+                <div class="input_group" style="margin-bottom: 20px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: bold;">Message</label>
+                    <textarea id="contact-message" rows="5" placeholder="Comment pouvons-nous vous aider ?" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px;"></textarea>
+                </div>
+                <button type="submit" class="btn_save" style="width: 100%; background: #9D6100; color: #fff; border: none; padding: 15px; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                    <i class="fa-solid fa-paper-plane"></i> Envoyer le message
+                </button>
+            </form>
+        </div>
+
+        <div class="contact_info_box">
+            <div class="faq_item">
+                <h3><i class="fa-solid fa-location-dot" style="color: #9D6100;"></i> Siège Social</h3>
+                <p>Abidjan, Cocody Riviera Palmeraie<br>Côte d'Ivoire</p>
+            </div>
+            <div class="faq_item">
+                <h3><i class="fa-solid fa-envelope" style="color: #9D6100;"></i> Email Support</h3>
+                <p>contact@cacaorh.ci</p>
+            </div>
+            <div class="faq_item">
+                <h3><i class="fa-solid fa-phone" style="color: #9D6100;"></i> Téléphone / WhatsApp</h3>
+                <p>+225 00 00 00 00 00</p>
+            </div>
+        </div>
+    </div>
+        <div class="separator-smaller"></div>
+
+        <!-- ================================================================
+             NEWSLETTER
+             ================================================================ -->
+        <section class="newsletters">
+            <div class="padding-global">
+                <div class="container">
+                    <div class="newsleters_componenents">
+                        <div class="col_left">
+                            <img src="images/logo-blanc-de-Cacao-RH.png" alt="Cacao RH">
+                        </div>
+                        <div class="col_middle">
+                            <h3>Nouveau sur la marketplace ?</h3>
+                            <p>Inscrivez-vous pour recevoir nos meilleures offres !</p>
+                            <form id="newsletter-form" class="newsletter-form">
+                                <input type="email" id="email-input" class="email-field"
+                                    placeholder="votre@email.com" required>
+                                <button type="submit" class="submit-button">S'abonner</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ================================================================
+         FOOTER
+         ================================================================ -->
+    <footer class="footer">
+        <div class="footer_container">
+            <div class="footer_top">
+                <div class="colonne1">
+                    <h3>Plateforme</h3>
+                    <ul>
+                        <li class="colonne_item"><a href="a-propos.html">À propos</a></li>
+                        <li class="colonne_item"><a href="comment-ca-marche.html">Comment ça marche</a></li>
+                        <li class="colonne_item"><a href="minscrire.html">Devenir prestataire</a></li>
+                    </ul>
+                </div>
+                <div class="colonne2">
+                    <h3>Support</h3>
+                    <ul>
+                        <li class="colonne_item"><a href="contact.html">Contact</a></li>
+                        <li class="colonne_item"><a href="faq.html">FAQ</a></li>
+                        <li class="colonne_item"><a href="cgu.html">Conditions d'utilisation</a></li>
+                        <li class="colonne_item"><a href="confidentialite.html">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="colonne3">
+                    <h3>Légal / Confiance</h3>
+                    <ul>
+                        <li class="colonne_item"><a href="paiement-securise.htm">Paiement sécurisé</a></li>
+                        <li class="colonne_item"><a href="mentions-legales.html">Mentions légales</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer_bottom">
+                <div class="footer_bot_col1">
+                    <h3>Retrouvez-nous sur</h3>
+                    <div class="reseaux">
+                        <a href="" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path></svg>
+                        </a>
+                        <a href="" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
+                        </a>
+                        <a href="" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"></path></svg>
+                        </a>
+                        <a href="" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Z"></path></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="footer_bot_col2">
+                    <h3>Modes de paiement</h3>
+                    <div class="moyen_de_paiement">
+                        <a href=""></a>
+                        <a href=""></a>
+                        <a href=""></a>
+                    </div>
+                </div>
+
+                <p>&copy; 2026 Cacao RH — Abidjan, Côte d'Ivoire</p>
+            </div>
+        </div>
+    </footer>
+
+    
+    <!-- ================================================================
+         SCRIPTS
+         ================================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+        window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
+   <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="navbar.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+    const contactForm = document.getElementById('form-contact');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+
+            // Affichage du chargement
+            Swal.fire({
+                title: 'Envoi en cours...',
+                allowOutsideClick: false,
+                didOpen: () => Swal.showLoading()
+            });
+
+            // Récupération des données
+            const donnees = {
+                nom: document.getElementById('contact-nom').value,
+                email: document.getElementById('contact-email').value,
+                sujet: document.getElementById('contact-sujet').value,
+                message: document.getElementById('contact-message').value
+            };
+
+            try {
+                const { error } = await window.supabase
+                    .from('contact_messages')
+                    .insert([donnees]);
+
+                if (error) throw error;
+
+                // Succès
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Message envoyé !',
+                    text: 'Nous vous répondrons dans les plus brefs délais.',
+                    confirmButtonColor: '#9D6100'
+                });
+
+                contactForm.reset();
+
+            } catch (err) {
+                console.error("Erreur Contact:", err);
+                Swal.fire('Erreur', 'Impossible d\'envoyer le message : ' + err.message, 'error');
+            }
+        });
+    }
+});
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mon Profil — Cacao RH</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="body">
+
+    <nav class="navbar">
+        <div class="navbar_container">
+            <a class="logo_link" href="index.html">
+                <span class="logo_title">Marketplace_RH</span>
+            </a>
+            <ul class="nav_items" id="nav-auth-links"></ul>
+        </div>
+    </nav>
+
+    <main class="profil_wrapper">
+        <div class="profil_card">
+
+            <div class="profil_header">
+                <div class="avatar_circle" id="avatar-container">
+                    <img id="profil-avatar-preview" src="images/placeholder-avatar.jpg" alt="Avatar" style="width:100%; height:100%; border-radius:50%; object-fit:cover;">
+                </div>
+                <h2>Mon Profil Client</h2>
+                <p>Gérez vos informations personnelles</p>
+            </div>
+
+            <form id="form-edit-profil" class="profil_form">
+                
+                <div class="input_group">
+                    <label for="edit-photo">
+                        <i class="fa-solid fa-camera"></i> Photo de profil
+                    </label>
+                    <input type="file" id="edit-photo" accept="image/*" style="padding: 10px; border: 1px dashed #ccc; border-radius: 8px; width: 100%;">
+                    <small style="color: #666; display: block; margin-top: 5px;">Format accepté : JPG, PNG. Poids max : 2Mo.</small>
+                </div>
+
+                <div class="input_group">
+                    <label for="edit-nom">
+                        <i class="fa-solid fa-signature"></i> Nom
+                    </label>
+                    <input type="text" id="edit-nom" placeholder="Votre nom" required>
+                </div>
+                
+                <div class="input_group">
+                    <label for="edit-prenom">
+                        <i class="fa-solid fa-user"></i> Prénom
+                    </label>
+                    <input type="text" id="edit-prenom" placeholder="Votre prénom" required>
+                </div>
+                
+                <div class="input_group">
+                    <label for="edit-tel">
+                        <i class="fa-solid fa-phone"></i> Téléphone
+                    </label>
+                    <input type="text" id="edit-tel" placeholder="+225...">
+                </div>
+                
+                <button type="submit" class="btn_save">
+                    <i class="fa-solid fa-floppy-disk"></i> Sauvegarder les modifications
+                </button>
+            </form>
+
+            <div class="profil_footer" style="margin-top: 20px; text-align: center;">
+                <a href="index.html" style="color: #9D6100; text-decoration: none; font-weight: bold;">← Retour à l'accueil</a>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+        window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
+    <script src="navbar.js"></script>
+    <script src="js/profil.js"></script>
+
+</body>
+</html>

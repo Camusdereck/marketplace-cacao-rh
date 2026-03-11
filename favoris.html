@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Sélection RH — Cacao RH</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="body">
+
+    <nav class="navbar">
+        <div class="navbar_container">
+            <a class="logo_link" href="index.html">
+                <img src="images/logo cacao rh (2).avif" alt="Logo Cacao RH" class="logo_img">
+                <span class="logo_title">Marketplace_RH</span>
+            </a>
+
+            <ul class="nav_items" id="nav-auth-links">
+                <li class="nav_item"><a class="nav_link" href="minscrire.html"><i class="fa-solid fa-store"></i> Devenir prestataire</a></li>
+                <li class="nav_item"><a class="nav_link" href="favoris.html"><i class="fa-solid fa-heart"></i> Ma Sélection</a></li>
+                <li class="nav_item"><a class="nav_link" href="login.html">Connexion</a></li>
+                <li class="nav_item"><a class="nav_link" href="register.html">Inscription</a></li>
+            </ul>
+
+            <a href="javascript:void(0);" class="menu_toggle_icon" id="mobile-menu-btn">
+                <i class="fa fa-bars"></i>
+            </a>
+        </div>
+    </nav>
+
+    <main style="padding: 2rem 1rem;">
+        <div class="favoris-container">
+            <h1 style="font-weight:800; margin-bottom:1.5rem; text-align:center; font-size:2rem; letter-spacing:-0.5px;">
+                Ma Sélection d'Experts
+            </h1>
+
+            <div id="contenu-favoris" style="width:100%; min-height:200px;">
+                <p style="text-align:center; color:#888;">Chargement de votre sélection...</p>
+            </div>
+
+            <div style="margin-top:2rem; text-align:center;">
+                <a href="marketplace.html" class="cart_panier_cta">← Continuer ma recherche</a>
+            </div>
+        </div>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+        window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
+    
+    <script src="navbar.js"></script>
+    <script>
+        // 1. CHARGEMENT DES FAVORIS
+        async function afficherFavoris() {
+            const divContenu = document.getElementById('contenu-favoris');
+            const { data: { session } } = await window.supabase.auth.getSession();
+
+            if (!session) {
+                divContenu.innerHTML = `
+                    <div style="text-align:center; padding:40px;">
+                        <i class="fa-solid fa-lock" style="font-size:3rem; color:#ccc; margin-bottom:15px;"></i>
+                        <p>Veuillez vous connecter pour accéder à votre sélection.</p>
+                        <a href="login.html" style="color:#9D6100; font-weight:bold;">Se connecter</a>
+                    </div>`;
+                return;
+            }
+
+            const { data: favorisData, error } = await window.supabase
+                .from('favoris')
+                .select('id, produits ( id, nom, categorie, image_url, vendeur_id )')
+                .eq('user_id', session.user.id);
+
+            if (error) { divContenu.innerHTML = "<p>Erreur de chargement.</p>"; return; }
+
+            if (!favorisData || favorisData.length === 0) {
+                divContenu.innerHTML = "<p style='text-align:center; color:#666;'>Votre sélection est vide.</p>";
+                return;
+            }
+
+            divContenu.innerHTML = favorisData.map(item => {
+                const p = item.produits;
+                if (!p) return '';
+                return `
+                    <div class="panier-item" id="fav-row-${item.id}">
+                        <img src="${p.image_url || 'images/default.jpg'}" style="width:80px; height:80px; object-fit:cover; border-radius:8px; flex-shrink:0;">
+                        <div style="flex-grow:1;">
+                            <h4 style="margin:0; font-weight:700;">${p.nom}</h4>
+                            <p style="color:#9D6100; margin:5px 0; font-size:0.85rem;">${p.categorie || 'Expert'}</p>
+                        </div>
+                        <div class="fav-actions">
+                            <button onclick="retirerFavoris('${item.id}')" class="btn-fav-remove">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                            <button onclick="initialiserPriseRdv('${p.id}', '${p.vendeur_id}')" class="btn-fav-rdv">Prendre RDV</button>
+                        </div>
+                    </div>`;
+            }).join('');
+        }
+
+        async function retirerFavoris(favoriId) {
+            const { error } = await window.supabase.from('favoris').delete().eq('id', favoriId);
+            if (!error) {
+                document.getElementById(`fav-row-${favoriId}`).remove();
+                if (document.querySelectorAll('.panier-item').length === 0) afficherFavoris();
+            }
+        }
+
+        // 2. LOGIQUE DE PRISE DE RENDEZ-VOUS INTÉGRÉE
+        window.initialiserPriseRdv = async function(idProduit, idVendeur) {
+            const { data: { user } } = await window.supabase.auth.getUser();
+            if (!user) return Swal.fire('Authentification requise', 'Veuillez vous connecter pour planifier un rendez-vous.', 'info');
+
+            const { value: dateChoisie } = await Swal.fire({
+                title: 'Sélectionnez une date',
+                html: `<input type="date" id="swal-input-date" class="swal2-input" min="${new Date().toISOString().split('T')[0]}">`,
+                confirmButtonText: 'Voir les créneaux',
+                confirmButtonColor: '#9D6100',
+                preConfirm: () => document.getElementById('swal-input-date').value
+            });
+
+            if (dateChoisie) {
+                chargerCreneauxDisponibles(dateChoisie, idVendeur, user.id, idProduit);
+            }
+        };
+
+        async function chargerCreneauxDisponibles(date, idVendeur, idClient, idProduit) {
+            Swal.fire({ title: 'Analyse de l\'agenda...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+            const numJour = new Date(date).getDay();
+
+            const [ { data: disponibilites }, { data: rdvExistants } ] = await Promise.all([
+                window.supabase.from('availability').select('*').eq('vendeur_id', idVendeur).eq('jour_semaine', numJour),
+                window.supabase.from('appointments').select('heure_rdv').eq('vendeur_id', idVendeur).eq('date_rdv', date).neq('statut', 'annulé')
+            ]);
+
+            if (!disponibilites || disponibilites.length === 0) {
+                return Swal.fire('Indisponible', 'Le prestataire n\'a pas de plage horaire sur ce jour.', 'warning');
+            }
+
+            let boutonsHtml = '';
+            disponibilites.forEach(creneau => {
+                let heureDeb = parseInt(creneau.heure_debut.split(':')[0]);
+                let heureFin = parseInt(creneau.heure_fin.split(':')[0]);
+
+                for (let h = heureDeb; h < heureFin; h++) {
+                    const chaineHeure = `${h.toString().padStart(2, '0')}:00`;
+                    const estReserve = rdvExistants && rdvExistants.some(rdv => rdv.heure_rdv.startsWith(chaineHeure));
+                    
+                    if (!estReserve) {
+                        boutonsHtml += `<button onclick="confirmerRdv('${date}', '${chaineHeure}', '${idVendeur}', '${idClient}', '${idProduit}')" style="padding:10px; border:1px solid #9D6100; border-radius:4px; cursor:pointer; background:#fff; transition:0.3s;" onmouseover="this.style.background='#9D6100'; this.style.color='#fff';" onmouseout="this.style.background='#fff'; this.style.color='#000';">${chaineHeure}</button>`;
+                    }
+                }
+            });
+
+            if (boutonsHtml === '') {
+                return Swal.fire('Agenda complet', 'Tous les créneaux sont pris pour cette date.', 'info');
+            }
+
+            Swal.fire({
+                title: `Disponibilités du ${new Date(date).toLocaleDateString()}`,
+                html: `<div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:15px;">${boutonsHtml}</div>`,
+                showConfirmButton: false
+            });
+        }
+
+        window.confirmerRdv = async function(date, heure, idVendeur, idClient, idProduit) {
+            Swal.fire({ title: 'Enregistrement...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+            const payload = {
+                vendeur_id: idVendeur, 
+                client_id: idClient, 
+                produit_id: idProduit,
+                date_rdv: date, 
+                heure_rdv: heure, 
+                statut: 'en attente'
+            };
+
+            const { error } = await window.supabase.from('appointments').insert([payload]);
+
+            if (error) {
+                Swal.fire('Erreur', "La réservation a échoué suite à un problème réseau.", 'error');
+            } else {
+                Swal.fire('Réservation confirmée', `Votre demande a été envoyée pour le ${new Date(date).toLocaleDateString()} à ${heure}.`, 'success');
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', afficherFavoris);
+    </script>
+
+</body>
+</html>

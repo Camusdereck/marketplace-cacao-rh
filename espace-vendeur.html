@@ -2,52 +2,122 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <title>Ajouter un Outil RH - Cacao RH</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un Outil RH — Cacao RH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
-    <div class="form_colonne">
-        <h1>Mettre en vente un outil RH</h1>
-        <form id="form-ajout-produit">
-            <div class="champ2">
-                <label>Nom de l'outil</label>
-                <input type="text" id="nom-produit" placeholder="ex: Modèle contrat CDD" required>
-            </div>
-            <div class="champ2">
-                <label>Prix (FCFA)</label>
-                <input type="number" id="prix-produit" placeholder="ex: 5000" required>
-            </div>
-            <div class="champ2">
-                <label>Catégorie</label>
-                <select id="categorie-produit">
-                    <option value="recrutement">Recrutement</option>
-                    <option value="formation">Formation</option>
-                    <option value="performance">Performance</option>
-                </select>
-            </div>
-            <div class="champ2">
-              <label for="image-produit">Image de présentation (JPG, PNG)</label>
-              <input type="file" id="image-produit" accept="image/*" required>
-           </div>
+<body class="body">
 
-            <div class="champ2">
-               <label for="fichier-outil">Le document RH à vendre (PDF, Word, Excel)</label>
-               <input type="file" id="fichier-outil" accept=".pdf,.doc,.docx,.xls,.xlsx" required>
-            </div>
-            <div class="champ2">
-                <label>Description</label>
-                <textarea id="desc-produit" rows="4"></textarea>
-            </div>
-            <button type="submit" class="submit_btn">Mettre en ligne</button>
-        </form>
-    </div>
+    <!-- ================================================================
+         NAVBAR
+         ================================================================ -->
+    <nav class="navbar">
+        <div class="navbar_container">
+            <a class="logo_link" href="index.html">
+                <img src="images/logo cacao rh (2).avif" alt="Logo Cacao RH" class="logo_img">
+                <span class="logo_title">Marketplace_RH</span>
+            </a>
+            <ul class="nav_items" id="nav-auth-links"></ul>
+            <a href="javascript:void(0);" class="menu_toggle_icon" id="mobile-menu-btn">
+                <i class="fa fa-bars" aria-hidden="true"></i>
+            </a>
+        </div>
+    </nav>
 
+    <!-- ================================================================
+         FORMULAIRE AJOUT PRODUIT
+         ================================================================ -->
+    <main class="ajout-outil-page">
+        <div class="form_colonne for_vendeur">
+            <div class="form_colonne_header">
+                <h1>Mettre en vente un outil RH</h1>
+                <p>Complétez les informations ci-dessous pour publier votre prestation.</p>
+            </div>
+
+            <div class="trait_separateur"></div>
+
+            <form id="form-ajout-produit" class="form_content">
+
+                <div class="champ2">
+                    <label>Nom de l'outil</label>
+                    <input type="text" id="nom-produit" placeholder="ex : Modèle contrat CDD" required>
+                </div>
+
+                <div class="champ2">
+                    <label>Type de tarification</label>
+                    <div class="tarif-radio-group">
+                        <label class="tarif-radio-label">
+                            <input type="radio" name="type-tarif" value="fixe" id="radio-fixe" checked>
+                            Prix fixe
+                        </label>
+                        <label class="tarif-radio-label">
+                            <input type="radio" name="type-tarif" value="sur_devis" id="radio-devis">
+                            Sur devis uniquement
+                        </label>
+                    </div>
+                </div>
+
+                <div class="champ2" id="prix-container">
+                    <label>Prix (FCFA)</label>
+                    <input type="tel" id="prix-produit" placeholder="ex : 5000">
+                </div>
+
+                <div class="champ2">
+                    <label>Catégorie</label>
+                    <select id="categorie-produit" class="select" required>
+                        <option value="recrutement">Recrutement</option>
+                        <option value="formation">Formation et développement</option>
+                        <option value="sirh">SIRH / Digitalisation RH</option>
+                        <option value="marque">Marque employeur &amp; Marketing</option>
+                        <option value="evaluation">Evaluation &amp; Performance</option>
+                        <option value="conseil">Conseil RH &amp; Organisation</option>
+                        <option value="sante">Santé Bien-être &amp; QVCT</option>
+                        <option value="droit">Droit social &amp; Conformité</option>
+                        <option value="diversite">Diversité, Inclusion &amp; RSE</option>
+                        <option value="mobilite">Mobilité &amp; Carrière</option>
+                        <option value="paie">Paie &amp; Rémunération</option>
+                        <option value="ia">IA &amp; Innovation RH</option>
+                        <option value="experience rh">Expérience RH</option>
+                        <option value="solution">Solutions pour Startups &amp; PME</option>
+                    </select>
+                </div>
+
+                <div class="champ2">
+                    <label for="image-produit">Image de présentation (JPG, PNG)</label>
+                    <input type="file" id="image-produit" accept="image/*" required>
+                </div>
+
+                <div class="champ2">
+                    <label for="fichier-outil">Le document RH à vendre (PDF, Word, Excel)</label>
+                    <input type="file" id="fichier-outil" accept=".pdf,.doc,.docx,.xls,.xlsx" required>
+                </div>
+
+                <div class="champ2">
+                    <label>Description</label>
+                    <textarea id="desc-produit" rows="5" placeholder="Décrivez votre outil..." class="select"></textarea>
+                </div>
+
+                <button type="submit" class="submit_btn" id="btn-publier">
+                    <i class="fa-solid fa-upload"></i> Mettre en ligne
+                </button>
+
+            </form>
+        </div>
+    </main>
+
+    <!-- ================================================================
+         SCRIPTS
+         ================================================================ -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
         const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
         window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     </script>
+    <script src="script.js"></script>
     <script src="vendeur.js"></script>
+    <script src="navbar.js"></script>
+
 </body>
 </html>

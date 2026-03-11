@@ -3,145 +3,118 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Créer votre compte</title>
+    <title>Créer votre compte — Cacao RH</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body class="register_body">
 
+    <!-- Logo -->
     <div class="register_header">
-    <a class="logo_link" href="">
-            <img src="images/logo cacao rh (2).avif" alt="logo_Cacao_RH" class="logo_img">
+        <a class="logo_link" href="index.html">
+            <img src="images/logo cacao rh (2).avif" alt="Logo Cacao RH" class="logo_img">
             <span class="logo_title">Marketplace_RH</span>
-          </a>
-
-</div>
-<div class="form_colonne">
-    <div class="form_colonne_header">
-    <h1>Créer un compte</h1>
-    <p>C'est simple, rapide et gratuit</p>
-     </div>
-
-     <div class="trait_separateur"></div>
-    <div class="tab-content" id="userTypeContent">
-        <!--inscription de l'acheteur-->
-    <div id="form-acheteur">
-    <form action="" id="form-inscription-acheteur">
-    <div class="form_content">
-    <div class="name_grup">
-    <div class="champ">
-        <label for="AcheteurFirstName">Nom</label>
-    <input
-       type="text"
-       id="username"
-       placeholder="Nom de famille" 
-       required>
-
-       <div class="invalid-feedback">Le nom est requis.</div>
-    </div>
-    <div class="champ">
-        <label for="AcheteurLastName">Prenom</label>
-    <input
-       type="text"
-       id="userlastname"
-       placeholder="Prénom" 
-       required>
-
-       <div class="invalid-feedback">Le prénom est requis.</div>
-    </div>
+        </a>
     </div>
 
-    <div class="champ2">
-        <label for="PhoneNumber"> Téléphone</label>
-        <div class="input-group">
-            <span class="input-group-text">
-            <i class="fas fa-phone ">
-                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256">
-                <path d="M231.88,175.08A56.26,56.26,0,0,1,176,224C96.6,224,32,159.4,32,80A56.26,56.26,0,0,1,80.92,24.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,117.39,96c-.18.27-.37.52-.57.77L96,121.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,231.88,175.08Z">
-            </path></svg></i>
-            </span>
-        <input 
-        type="number"
-        id="téléphone"
-        placeholder="Numéro mobile"
-        required>
+    <!-- ================================================================
+         CARTE INSCRIPTION
+         ================================================================ -->
+    <div class="form_colonne">
+        <div class="form_colonne_header">
+            <h1>Créer un compte</h1>
+            <p>C'est simple, rapide et gratuit</p>
+        </div>
 
-        <div class="invalid-feedback"> Le numéro de téléphone requis.</div>
+        <div class="trait_separateur"></div>
+
+        <div id="form-acheteur">
+            <form action="" id="form-inscription-acheteur" class="form_content">
+
+                <div class="name_grup">
+                    <div class="champ">
+                        <label for="username">Nom</label>
+                        <input type="text" id="username" placeholder="Nom de famille" required>
+                        <div class="invalid-feedback">Le nom est requis.</div>
+                    </div>
+                    <div class="champ">
+                        <label for="userlastname">Prénom</label>
+                        <input type="text" id="userlastname" placeholder="Prénom" required>
+                        <div class="invalid-feedback">Le prénom est requis.</div>
+                    </div>
+                </div>
+
+                <div class="champ2">
+                    <label for="téléphone">Téléphone</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M231.88,175.08A56.26,56.26,0,0,1,176,224C96.6,224,32,159.4,32,80A56.26,56.26,0,0,1,80.92,24.12a16,16,0,0,1,16.62,9.52l21.12,47.15,0,.12A16,16,0,0,1,117.39,96c-.18.27-.37.52-.57.77L96,121.45c7.49,15.22,23.41,31,38.83,38.51l24.34-20.71a8.12,8.12,0,0,1,.75-.56,16,16,0,0,1,15.17-1.4l.13.06,47.11,21.11A16,16,0,0,1,231.88,175.08Z"></path></svg>
+                        </span>
+                        <input type="tel" id="téléphone" placeholder="Numéro mobile" required>
+                        <div class="invalid-feedback">Le numéro de téléphone est requis.</div>
+                    </div>
+                </div>
+
+                <div class="champ2">
+                    <label for="email">Votre e-mail</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z"></path></svg>
+                        </span>
+                        <input type="email" id="email" placeholder="Email" required>
+                        <div class="invalid-feedback">L'email est requis.</div>
+                    </div>
+                </div>
+
+                <div class="champ2">
+                    <label for="password">Votre mot de passe</label>
+                    <div class="input-group">
+                        <span class="input-group-text">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256"><path d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm-72,78.63V184a8,8,0,0,1-16,0V158.63a24,24,0,1,1,16,0Z"></path></svg>
+                        </span>
+                        <input type="password" id="password" placeholder="Nouveau mot de passe" required>
+                        <div class="invalid-feedback">Entrez un mot de passe valide.</div>
+                    </div>
+                </div>
+
+                <div>
+                    <input type="checkbox" id="acheteursTerms" class="checkbox_conditions" required>
+                    <label class="form-check-label" for="acheteursTerms">
+                        J'accepte les <a href="#" class="form-check-link">conditions d'utilisation</a>
+                        et la <a href="#" class="form-check-link">politique de confidentialité</a>
+                    </label>
+                    <div class="invalid-feedback">Vous devez accepter les conditions.</div>
+                </div>
+
+                <button type="submit" class="submit_btn" id="btn-valider-inscription">
+                    <svg width="32px" height="32px" viewBox="0 0 24 24" stroke-width="2.5" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M5 20V19C5 15.134 8.13401 12 12 12C13.0736 12 14.0907 12.2417 15 12.6736" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16.6349 16.4151L17.674 14.2121C17.8073 13.9293 18.1927 13.9293 18.326 14.2121L19.3651 16.4151L21.6886 16.7706C21.9867 16.8162 22.1055 17.1997 21.8897 17.4198L20.2087 19.1334L20.6054 21.5543C20.6564 21.8652 20.3446 22.1022 20.0778 21.9554L18 20.8118L15.9222 21.9554C15.6554 22.1022 15.3436 21.8652 15.3946 21.5543L15.7913 19.1334L14.1103 17.4198C13.8945 17.1997 14.0133 16.8162 14.3114 16.7706L16.6349 16.4151Z" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    S'inscrire en tant que client
+                </button>
+
+            </form>
+
+            <div class="text-deja">
+                <span class="text-deja_compte">Déjà un compte ?</span>
+                <a href="login.html" class="text_deja_compte_connecer">Se connecter</a>
+            </div>
         </div>
     </div>
 
-    <div class="champ2">
-      <label for="email">Votre e-mmail</label>
-      <div class="input-group">
-        <span class="input-group-text">
-        <i class="fas fa-lock">
-            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256">
-            <path d="M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48Zm-8,144H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z">
-            </path></svg></i>
-        </span>
-      <input 
-       type="email"
-       id="email"
-       placeholder="Email"
-       required>
+    <!-- ================================================================
+         SCRIPTS
+         ================================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+        window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
+    <script src="script.js"></script>
+    <script src="auth.js"></script>
 
-       <div class="invalid-feedback">L'email est requis.</div>
-       </div>
-    </div>
-
-    <div class="champ2">
-        <label for="password">Votre mot de passe</label>
-        <div class="input-group">
-            <span class="input-group-text">
-            <i class="fas fa-lock"><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#000000" viewBox="0 0 256 256">
-                <path d="M208,80H96V56a32,32,0,0,1,32-32c15.37,0,29.2,11,32.16,25.59a8,8,0,0,0,15.68-3.18C171.32,24.15,151.2,8,128,8A48.05,48.05,0,0,0,80,56V80H48A16,16,0,0,0,32,96V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V96A16,16,0,0,0,208,80Zm-72,78.63V184a8,8,0,0,1-16,0V158.63a24,24,0,1,1,16,0Z">
-                </path></svg></i>
-            </span>
-        <input
-         type="password"
-         id="password"
-         placeholder="Nouveau mot de passe"
-         required>
-
-         <div class="invalid-feedback">Entrez un mot de passe valide.</div>
-         </div>
-    </div>
-
-    <div>
-        <input type="checkbox" id="acheteursTerms" class="checkbox_conditions" required>
-        <label class="form-check-label" for="acheteursTerms">J'accepte les <a href="#" class="form-check-link">conditions d'utilisation</a> 
-        et la <a href="#" class="form-check-link">politique de confidentialité</a>
-        </label>
-
-        <div class="invalid-feedback">Vous devez accepter les conditions.</div>
-    </div>
-
-    <button type="submit" class="submit_btn"> <i><?xml version="1.0" encoding="UTF-8"?><svg width="32px" height="32px" viewBox="0 0 24 24" stroke-width="2.5" fill="none" xmlns="http://www.w3.org/2000/svg" color="#ffffff">
-        <path d="M12 12C14.2091 12 16 10.2091 16 8C16 5.79086 14.2091 4 12 4C9.79086 4 8 5.79086 8 8C8 10.2091 9.79086 12 12 12Z" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path d="M5 20V19C5 15.134 8.13401 12 12 12C13.0736 12 14.0907 12.2417 15 12.6736" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-        <path d="M16.6349 16.4151L17.674 14.2121C17.8073 13.9293 18.1927 13.9293 18.326 14.2121L19.3651 16.4151L21.6886 16.7706C21.9867 16.8162 22.1055 17.1997 21.8897 17.4198L20.2087 19.1334L20.6054 21.5543C20.6564 21.8652 20.3446 22.1022 20.0778 21.9554L18 20.8118L15.9222 21.9554C15.6554 22.1022 15.3436 21.8652 15.3946 21.5543L15.7913 19.1334L14.1103 17.4198C13.8945 17.1997 14.0133 16.8162 14.3114 16.7706L16.6349 16.4151Z" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg></i>
-        S'inscrire en tant que client</button>
-    </div>
-    </form>
-    <div class="text-deja ">
-            <span class="text-deja_compte">Déjà un compte ?</span>
-            <a href="login.html" class="text_deja_compte_connecer">
-            Se connecter
-            </a>
-            </div>
-    </div>
-
-    </div>
-    
 </body>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<script>
-  const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
-  const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
-  const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-</script>
-
-<script src="auth.js"></script>
-<script src="script.js"></script>
 </html>

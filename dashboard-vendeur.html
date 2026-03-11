@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Prestataire — Cacao RH</title>
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</head>
+<body class="body">
+
+    <nav class="navbar">
+        <div class="navbar_container">
+            <a class="logo_link" href="index.html">
+                <img src="images/logo cacao rh (2).avif" alt="Logo Cacao RH" class="logo_img">
+                <span class="logo_title">Marketplace_RH</span>
+            </a>
+
+            <ul class="nav_items" id="nav-auth-links">
+                <li class="nav_item">
+                    <a class="nav_link" href="minscrire.html">
+                        <i class="fa-solid fa-store"></i> Devenir prestataire
+                    </a>
+                </li>
+                <li class="nav_item">
+                    <a class="nav_link" href="favoris.html">
+                        <i class="fa-regular fa-heart"></i> Ma Sélection
+                    </a>
+                </li>
+                <li class="nav_item"><a class="nav_link" href="login.html">Connexion</a></li>
+                <li class="nav_item"><a class="nav_link" href="register.html">Inscription</a></li>
+            </ul>
+
+            <a href="javascript:void(0);" class="menu_toggle_icon" id="mobile-menu-btn">
+                <i class="fa fa-bars" aria-hidden="true"></i>
+            </a>
+        </div>
+    </nav>
+
+    <div class="dashboard-wrapper">
+        <aside class="sidebar-dash">
+            <div class="sidebar-profile">
+                <div class="sidebar-avatar-wrapper" id="vendeur-img-container">
+                    <img id="vendeur-photo" src="https://via.placeholder.com/90" alt="Photo du prestataire" class="sidebar-avatar">
+                    <label for="upload-photo" class="sidebar-avatar-edit" title="Changer la photo">
+                        <i class="fa-solid fa-camera"></i>
+                        <input type="file" id="upload-photo" hidden accept="image/*">
+                    </label>
+                </div>
+                <h2 id="vendeur-nom-display" class="sidebar-name">Chargement...</h2>
+                <p id="vendeur-cat-display" class="sidebar-category"></p>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <nav class="sidebar-nav">
+                <p class="sidebar-nav-label">Menu Expert</p>
+                <button onclick="showSection('vue-globale')" class="sidebar-nav-link sidebar-nav-btn active">
+                    <i class="fa-solid fa-house"></i> <span>Vue d'ensemble</span>
+                </button>
+                <button onclick="showSection('vue-rdv')" class="sidebar-nav-link sidebar-nav-btn">
+                    <i class="fa-solid fa-calendar-check"></i> <span>Mes Rendez-vous</span>
+                </button>
+                <button onclick="showSection('vue-devis')" class="sidebar-nav-link sidebar-nav-btn">
+                    <i class="fa-solid fa-file-invoice"></i> <span>Mes Devis</span>
+                </button>
+                
+                <div class="sidebar-divider"></div>
+                
+                <button onclick="showSection('vue-profil')" class="sidebar-nav-link sidebar-nav-btn">
+                   <i class="fa-solid fa-user-pen"></i> <span>Modifier mon profil</span>
+                </button>
+                <a href="index.html" class="sidebar-nav-link">
+                    <i class="fa-solid fa-arrow-left"></i> <span>Retour au site</span>
+                </a>
+            </nav>
+        </aside>
+
+        <main class="content-dash">
+
+            <div id="vue-globale" class="dash-section active">
+                <div class="dash-header">
+                    <div>
+                        <h1 class="dash-title">Bienvenue dans votre espace</h1>
+                        <p class="dash-subtitle">Gérez vos prestations et suivez vos demandes</p>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card-mini stat-favoris">
+                        <div class="stat-icon"><i class="fa-solid fa-heart"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Total Favoris</span>
+                            <h2 id="total-favoris-count" class="stat-value">0</h2>
+                        </div>
+                    </div>
+                    <div class="stat-card-mini stat-services">
+                        <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+                        <div class="stat-info">
+                            <span class="stat-label">Prestations en ligne</span>
+                            <h2 id="total-services-count" class="stat-value">0</h2>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-bar">
+                    <a href="espace-vendeur.html" class="btn-publish">
+                        <i class="fa-solid fa-plus"></i> Publier une nouvelle prestation
+                    </a>
+                </div>
+
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <i class="fa-solid fa-file-invoice dash-card-icon"></i>
+                        <h3 class="dash-card-title">Nouvelles demandes de devis (Les 5 dernières)</h3>
+                        <button onclick="showSection('vue-devis')" class="btn-view-all" style="margin-left:auto; background:none; border:1px solid #9D6100; color:#9D6100; padding:2px 8px; border-radius:4px; cursor:pointer;">Voir tout</button>
+                    </div>
+                    <div id="liste-devis-apercu" class="dash-card-body">
+                        <div class="loading-state"><i class="fa-solid fa-circle-notch fa-spin"></i> Chargement...</div>
+                    </div>
+                </div>
+
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <i class="fa-solid fa-calendar-check dash-card-icon"></i>
+                        <h3 class="dash-card-title">Demandes de rendez-vous (Les 5 derniers)</h3>
+                        <button onclick="showSection('vue-rdv')" class="btn-view-all" style="margin-left:auto; background:none; border:1px solid #9D6100; color:#9D6100; padding:2px 8px; border-radius:4px; cursor:pointer;">Voir tout</button>
+                    </div>
+                    <div id="liste-rdv-apercu" class="rdv-grid"></div>
+                </div>
+
+                <div class="dash-card dash-card-accent">
+                    <div class="dash-card-header">
+                        <i class="fa-solid fa-calendar-days dash-card-icon"></i>
+                        <h3 class="dash-card-title">Configurer mes disponibilités</h3>
+                    </div>
+                    <form id="form-dispo" class="dispo-form">
+                        <div class="champ">
+                            <label>Jour</label>
+                            <select id="dispo-jour" class="select" required>
+                                <option value="Lundi">Lundi</option>
+                                <option value="Mardi">Mardi</option>
+                                <option value="Mercredi">Mercredi</option>
+                                <option value="Jeudi">Jeudi</option>
+                                <option value="Vendredi">Vendredi</option>
+                                <option value="Samedi">Samedi</option>
+                            </select>
+                        </div>
+                        <div class="champ">
+                            <label>Heure de début</label>
+                            <input type="time" id="dispo-debut" class="select" required value="08:00">
+                        </div>
+                        <div class="champ">
+                            <label>Heure de fin</label>
+                            <input type="time" id="dispo-fin" class="select" required value="17:00">
+                        </div>
+                        <div class="champ dispo-submit-champ">
+                            <label>&nbsp;</label>
+                            <button type="submit" class="btn-publish dispo-btn-add">
+                                <i class="fa-solid fa-plus"></i> Ajouter
+                            </button>
+                        </div>
+                    </form>
+                    <div id="liste-dispos" class="liste-dispos-tags"></div>
+                </div>
+
+                <div class="dash-card">
+                    <div class="dash-card-header">
+                        <i class="fa-solid fa-briefcase dash-card-icon"></i>
+                        <h3 class="dash-card-title">Mes services en ligne</h3>
+                    </div>
+                    <div id="mes-services-liste" class="dash-card-body"></div>
+                </div>
+            </div>
+
+            <div id="vue-rdv" class="dash-section">
+                <div class="dash-header">
+                    <h1 class="dash-title">Historique des Rendez-vous</h1>
+                </div>
+                <div class="dash-card">
+                    <div id="liste-rdv-complet" class="rdv-grid"></div>
+                </div>
+            </div>
+
+            <div id="vue-devis" class="dash-section">
+                <div class="dash-header">
+                    <h1 class="dash-title">Historique des Devis</h1>
+                </div>
+                <div class="dash-card">
+                    <div id="liste-devis-complet" class="dash-card-body"></div>
+                </div>
+            </div>
+
+            <div id="vue-profil" class="dash-section">
+                <div class="dash-header">
+                    <h1 class="dash-title">Mon Profil</h1>
+                </div>
+                <div class="dash-card">
+                    <div class="dash-card-body">
+                        <form id="form-profil" class="profil-form" style="max-width: 600px;">
+                            <div class="form-group">
+                                <label>Photo de profil</label>
+                                <input type="file" id="profil-upload-photo" accept="image/*" class="select">
+                                <small style="color: #666;">Laissez vide si vous ne souhaitez pas changer la photo actuelle.</small>
+                            </div>
+                            <div class="form-group">
+                                <label>Prénom</label>
+                                <input type="text" id="profil-prenom" class="select" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Nom</label>
+                                <input type="text" id="profil-nom" class="select" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Secteur d'activité</label>
+                                <input type="text" id="profil-secteur" class="select" required>
+                            </div>
+                            <button type="submit" class="btn-save" style="margin-top: 15px;">
+                                <i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <div id="modal-modifier" class="modal-container" style="display:none;">
+        <div class="modal-content">
+            <span onclick="fermerModaleModif()" class="modal-close">&times;</span>
+            <h2 class="modal-title">Modifier la prestation</h2>
+            <form id="form-modifier-produit">
+                <input type="hidden" id="edit-id">
+                <div class="form-group">
+                    <label>Nom de la prestation</label>
+                    <input type="text" id="edit-nom" required>
+                </div>
+                <div class="form-group">
+                    <label>Image</label>
+                    <input type="file" id="edit-image" accept="image/*">
+                    <input type="hidden" id="old-image-url">
+                </div>
+                <div class="form-group">
+                    <label>Prix (FCFA)</label>
+                    <input type="number" id="edit-prix">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="edit-desc" rows="4"></textarea>
+                </div>
+                <button type="submit" id="btn-save-edit" class="btn-save">
+                    <i class="fa-solid fa-floppy-disk"></i> Enregistrer les modifications
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+        if (typeof supabase !== 'undefined') {
+            window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+    </script>
+    <script src="script-dashboard.js"></script>
+    <script src="navbar.js"></script>
+
+</body>
+</html>

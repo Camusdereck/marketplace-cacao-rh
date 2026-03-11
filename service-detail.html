@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Détails du Service — Cacao RH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    
+</head>
+<body class="body-detail">
+
+    <nav class="navbar">
+        <div class="navbar_container">
+            <a class="logo_link" href="index.html">
+                <span class="logo_title">Cacao RH</span>
+            </a>
+            <ul class="nav_items" id="nav-auth-links"></ul>
+        </div>
+    </nav>
+
+    <main class="detail-container">
+        <div class="detail-grid">
+            <div class="detail-main">
+                <div class="detail-image-box">
+                    <img id="service-img" src="images/default-service.jpg" alt="Service">
+                </div>
+                <div class="detail-info-box">
+                    <h1 id="service-nom">Chargement...</h1>
+                    <span id="service-cat" class="badge-cat">Catégorie</span>
+                    <hr>
+                    <h3>Description du service</h3>
+                    <p id="service-desc">Veuillez patienter...</p>
+                </div>
+            </div>
+
+            <aside class="detail-sidebar">
+                <div class="provider-card">
+                    <h3>Proposé par</h3>
+                    <div class="provider-info">
+                        <div class="avatar-sm"><i class="fa-solid fa-user-tie"></i></div>
+                        <div>
+                            <h4 id="vendeur-nom">Chargement...</h4>
+                            <p id="vendeur-bio" style="font-size:0.85rem; color:#888; margin:0;">Expert RH certifié</p>
+                        </div>
+                    </div>
+
+                    <button id="btn-devis-direct" class="btn-primary-full">
+                        <i class="fa-solid fa-file-invoice"></i> Demander un Devis
+                    </button>
+                    <button id="btn-rdv-direct" class="btn-secondary-full">
+                        <i class="fa-solid fa-calendar-check"></i> Prendre RDV
+                    </button>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <div id="modal-devis" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fermerModal()">&times;</span>
+            <h2>Demande de devis personnalisé</h2>
+            <p id="service-nom-modal" style="color: #9D6100; font-weight: bold;"></p>
+
+            <form id="form-devis">
+                <div class="champ2">
+                    <label>Décrivez votre besoin en quelques mots</label>
+                    <textarea id="projet-desc" placeholder="Ex: Accompagnement pour le recrutement..." required></textarea>
+                </div>
+                <div class="champ2">
+                    <label>Taille de votre entreprise</label>
+                    <select id="taille-entreprise" class="select">
+                        <option value="pme">PME (1–50 employés)</option>
+                        <option value="eti">ETI (50–250 employés)</option>
+                        <option value="grand-groupe">Grand Groupe (+250)</option>
+                    </select>
+                </div>
+                <div class="champ2">
+                    <label>Votre numéro de téléphone (WhatsApp)</label>
+                    <input type="tel" id="client-tel" placeholder="+225 07..." required>
+                </div>
+                <button type="submit" class="submit_btn">Envoyer ma demande</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="navbar.js"></script>
+
+    <script>
+        const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+        window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        const params = new URLSearchParams(window.location.search);
+        const currentServiceId = params.get('id');
+        let serviceData = null;
+
+        async function chargerDetails() {
+            if (!currentServiceId) return;
+            const { data: service } = await window.supabase
+                .from('produits')
+                .select('*, profiles(nom, prenom)')
+                .eq('id', currentServiceId).single();
+
+            if (service) {
+                serviceData = service;
+                document.getElementById('service-nom').innerText = service.nom;
+                document.getElementById('service-desc').innerText = service.description || "Pas de description.";
+                document.getElementById('service-cat').innerText = service.categorie;
+                document.getElementById('service-nom-modal').innerText = service.nom;
+                if (service.image_url) document.getElementById('service-img').src = service.image_url;
+                if (service.profiles) {
+                    document.getElementById('vendeur-nom').innerText = `${service.profiles.prenom} ${service.profiles.nom}`;
+                }
+            }
+        }
+
+        /* ================================================================
+   SYSTÈME DE DEVIS (Table: demandes_devis)
+   ================================================================ */
+
+// 1. Ouvrir le modal au clic
+document.getElementById('btn-devis-direct').onclick = async () => {
+    const { data: { user } } = await window.supabase.auth.getUser();
+    if (!user) {
+        return Swal.fire({
+            title: 'Connexion requise',
+            text: 'Identifiez-vous pour demander un devis.',
+            icon: 'info',
+            confirmButtonText: 'Se connecter',
+            confirmButtonColor: '#9D6100'
+        }).then(() => window.location.href = 'login.html');
+    }
+    document.getElementById('modal-devis').style.display = 'block';
+};
+
+// 2. Fermer le modal
+function fermerModal() { 
+    document.getElementById('modal-devis').style.display = 'none'; 
+}
+
+// 3. Envoyer le formulaire vers la table "demandes_devis"
+document.getElementById('form-devis').onsubmit = async (e) => {
+    e.preventDefault();
+    
+    Swal.fire({ title: 'Envoi...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+
+    const { data: { user } } = await window.supabase.auth.getUser();
+
+    // On utilise EXACTEMENT tes noms de colonnes
+    const { error } = await window.supabase.from('demandes_devis').insert({
+        description: document.getElementById('projet-desc').value,
+        taille_entreprise: document.getElementById('taille-entreprise').value,
+        telephone_client: document.getElementById('client-tel').value,
+        produit_id: currentServiceId,
+        user_id: user.id, // ID du client
+        vendeur_id: serviceData.vendeur_id,
+        statut: 'en attente'
+    });
+
+    if (error) {
+        console.error("Erreur table demandes_devis:", error);
+        Swal.fire('Erreur', "L'envoi a échoué : " + error.message, 'error');
+    } else {
+        Swal.fire({
+            icon: 'success',
+            title: 'Demande envoyée !',
+            text: 'Votre demande de devis a été transmise au prestataire.',
+            confirmButtonColor: '#9D6100'
+        });
+        fermerModal();
+        document.getElementById('form-devis').reset();
+    }
+};
+
+/* ================================================================
+   SYSTÈME DE RENDEZ-VOUS (Table: availability + appointments)
+   ================================================================ */
+
+document.getElementById('btn-rdv-direct').onclick = async () => {
+    const { data: { user } } = await window.supabase.auth.getUser();
+    if (!user) return Swal.fire('Connexion', 'Veuillez vous connecter.', 'info');
+
+    const { value: dateSelectionnee } = await Swal.fire({
+        title: 'Choisir une date',
+        html: '<input type="date" id="swal-input-date" class="swal2-input">',
+        confirmButtonText: 'Heures disponibles',
+        confirmButtonColor: '#9D6100',
+        preConfirm: () => document.getElementById('swal-input-date').value
+    });
+
+    if (dateSelectionnee) chargerCreneaux(dateSelectionnee, serviceData.vendeur_id, user.id);
+};
+
+async function chargerCreneaux(dateStr, vendeurId, clientId) {
+    Swal.showLoading();
+    
+    // Conversion de la date en index INT (0=Dimanche, 1=Lundi, etc.)
+    const d = new Date(dateStr + "T12:00:00");
+    const indexJour = d.getDay(); 
+    const nomsJours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+
+    // Requête table "availability" (jour_semaine est un int4)
+    const { data: dispo, error: errDispo } = await window.supabase
+        .from('availability')
+        .select('*')
+        .eq('vendeur_id', vendeurId)
+        .eq('jour_semaine', indexJour);
+
+    if (errDispo) return Swal.fire('Erreur', 'Problème de lecture des disponibilités.', 'error');
+
+    if (!dispo || dispo.length === 0) {
+        return Swal.fire('Indisponible', `Le prestataire ne travaille pas le ${nomsJours[indexJour]}.`, 'info');
+    }
+
+    // RDV déjà réservés (table appointments)
+    const { data: rdvPris } = await window.supabase
+        .from('appointments')
+        .select('heure_rdv')
+        .eq('vendeur_id', vendeurId)
+        .eq('date_rdv', dateStr)
+        .neq('statut', 'annulé');
+
+    let htmlHeures = '<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px;">';
+    let aDesCreneaux = false;
+
+    dispo.forEach(slot => {
+        let hDebut = parseInt(slot.heure_debut.split(':')[0]);
+        let hFin = parseInt(slot.heure_fin.split(':')[0]);
+
+        for (let h = hDebut; h < hFin; h++) {
+            const heureTexte = h.toString().padStart(2, '0') + ":00";
+            const estPris = rdvPris?.some(r => r.heure_rdv.startsWith(heureTexte));
+            
+            if (!estPris) {
+                aDesCreneaux = true;
+                htmlHeures += `<button onclick="confirmerLeRDV('${dateStr}', '${heureTexte}', '${vendeurId}', '${clientId}')" 
+                    style="padding:10px; border:1px solid #9D6100; border-radius:5px; background:white; cursor:pointer; font-weight:bold; color:#333;">
+                    ${heureTexte}</button>`;
+            }
+        }
+    });
+    htmlHeures += '</div>';
+
+    if (!aDesCreneaux) return Swal.fire('Complet', 'Plus de créneaux libres pour ce jour.', 'info');
+
+    Swal.fire({
+        title: `Disponibilités du ${nomsJours[indexJour]}`,
+        html: htmlHeures,
+        showConfirmButton: false
+    });
+}
+
+window.confirmerLeRDV = async function(date, heure, vendeurId, clientId) {
+    const { error } = await window.supabase.from('appointments').insert([{
+        vendeur_id: vendeurId, 
+        client_id: clientId, 
+        produit_id: currentServiceId,
+        date_rdv: date, 
+        heure_rdv: heure, 
+        statut: 'en attente'
+    }]);
+
+    if (error) Swal.fire('Erreur', error.message, 'error');
+    else Swal.fire('C\'est envoyé !', 'Demande de rendez-vous transmise.', 'success');
+};
+
+        /* --- SYSTÈME DE RDV (TABLE availability + JOUR EN INT) --- */
+        document.getElementById('btn-rdv-direct').onclick = async () => {
+            const { data: { user } } = await window.supabase.auth.getUser();
+            if (!user) return Swal.fire('Connexion', 'Veuillez vous connecter.', 'info');
+
+            const { value: dateSelectionnee } = await Swal.fire({
+                title: 'Choisir une date',
+                html: '<input type="date" id="swal-input-date" class="swal2-input">',
+                confirmButtonText: 'Heures disponibles',
+                confirmButtonColor: '#9D6100',
+                preConfirm: () => document.getElementById('swal-input-date').value
+            });
+
+            if (dateSelectionnee) chargerCreneaux(dateSelectionnee, serviceData.vendeur_id, user.id);
+        };
+
+        async function chargerCreneaux(dateStr, vendeurId, clientId) {
+            Swal.fire({ title: 'Vérification...', allowOutsideClick: false, didOpen: () => Swal.showLoading() });
+            
+            // On récupère l'index du jour (0-6)
+            const d = new Date(dateStr + "T12:00:00");
+            const indexJour = d.getDay(); 
+            const nomsJours = ['Dimanche', 'Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi'];
+
+            // Requête vers la table "availability" avec jour_semaine de type int
+            const { data: dispo, error: errDispo } = await window.supabase
+                .from('availability')
+                .select('*')
+                .eq('vendeur_id', vendeurId)
+                .eq('jour_semaine', indexJour);
+
+            if (errDispo) {
+                console.error("Erreur table availability:", errDispo);
+                return Swal.fire('Erreur', 'Impossible de lire les disponibilités.', 'error');
+            }
+
+            if (!dispo || dispo.length === 0) {
+                return Swal.fire('Indisponible', `Le prestataire ne travaille pas le ${nomsJours[indexJour]}.`, 'info');
+            }
+
+            // Vérification des RDV déjà pris (table appointments)
+            const { data: rdvPris } = await window.supabase
+                .from('appointments')
+                .select('heure_rdv')
+                .eq('vendeur_id', vendeurId)
+                .eq('date_rdv', dateStr)
+                .neq('statut', 'annulé');
+
+            let htmlHeures = '<div style="display:grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 10px;">';
+            let aDesCreneaux = false;
+
+            dispo.forEach(slot => {
+                let hDebut = parseInt(slot.heure_debut.split(':')[0]);
+                let hFin = parseInt(slot.heure_fin.split(':')[0]);
+
+                for (let h = hDebut; h < hFin; h++) {
+                    const heureTexte = h.toString().padStart(2, '0') + ":00";
+                    const estPris = rdvPris?.some(r => r.heure_rdv.startsWith(heureTexte));
+                    
+                    if (!estPris) {
+                        aDesCreneaux = true;
+                        htmlHeures += `<button onclick="confirmerLeRDV('${dateStr}', '${heureTexte}', '${vendeurId}', '${clientId}')" 
+                            style="padding:10px; border:1px solid #9D6100; border-radius:5px; background:white; cursor:pointer; font-weight:bold;">
+                            ${heureTexte}</button>`;
+                    }
+                }
+            });
+            htmlHeures += '</div>';
+
+            if (!aDesCreneaux) return Swal.fire('Complet', 'Aucun créneau libre pour ce jour.', 'info');
+
+            Swal.fire({
+                title: `Disponibilités du ${nomsJours[indexJour]}`,
+                html: htmlHeures,
+                showConfirmButton: false
+            });
+        }
+
+        window.confirmerLeRDV = async function(date, heure, vendeurId, clientId) {
+            const { error } = await window.supabase.from('appointments').insert([{
+                vendeur_id: vendeurId, client_id: clientId, produit_id: currentServiceId,
+                date_rdv: date, heure_rdv: heure, statut: 'en attente'
+            }]);
+
+            if (error) Swal.fire('Erreur', error.message, 'error');
+            else Swal.fire('C\'est envoyé !', 'Votre demande de rendez-vous a bien été transmise.', 'success');
+        };
+
+        document.addEventListener('DOMContentLoaded', chargerDetails);
+    </script>
+</body>
+</html>

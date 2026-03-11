@@ -3,65 +3,75 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cacao Marketplace RH</title>
+    <title>Cacao Marketplace RH — La Boîte à Outils des RH</title>
+    
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
 </head>
 <body class="body">
-    
+ 
+    <div id="top-annonces-bar" class="annonces-banner" style="display:none;">
+        <div class="banner-content">
+            <i class="fa-solid fa-bullhorn"></i>
+            <span id="banner-text">Chargement de l'actualité...</span>
+            <button onclick="ouvrirAnnonceDetail()" class="btn-banner">En savoir plus</button>
+        </div>
+    </div>
+
     <nav class="navbar">
         <div class="navbar_container">
-            
             <a class="logo_link" href="index.html">
-                <img src="images/logo cacao rh (2).avif" alt="logo_Cacao_RH" class="logo_img">
+                <img src="images/logo cacao rh (2).avif" alt="Logo Cacao RH" class="logo_img">
                 <span class="logo_title">Marketplace_RH</span>
             </a>
-            
 
-            <div class="search-wrapper">
-                <div class="search-input-container">
-                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                    <input type="text" id="search-bar" class="search-bar" placeholder="Rechercher un outil RH...">
-                </div>
-                <button type="submit" class="search-btn">Rechercher</button>
-            </div>
-  
-            
-            <ul class="nav_items">
+            <ul class="nav_items" id="nav-auth-links">
                 <li class="nav_item">
-                    <a class="nav_link" href="panier.html">
-                      <span class="nav_link_icon">
-                      <svg ...></svg> </span>
-                      Panier (<span id="panier-count">0</span>)
+                    <a class="nav_link" href="minscrire.html">
+                        <i class="fa-solid fa-store"></i> Devenir prestataire
                     </a>
                 </li>
                 <li class="nav_item">
-                    <a class="nav_link" href="login.html">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#0a0a0a" viewBox="0 0 256 256"><path d="M230.92,212c-15.23-26.33-38.7-45.21-66.09-54.16a72,72,0,1,0-73.66,0C63.78,166.78,40.31,185.66,25.08,212a8,8,0,1,0,13.85,8c18.84-32.56,52.14-52,89.07-52s70.23,19.44,89.07,52a8,8,0,1,0,13.85-8ZM72,96a56,56,0,1,1,56,56A56.06,56.06,0,0,1,72,96Z"></path></svg>
-                        Connexion
+                    <a class="nav_link" href="favoris.html">
+                        <i class="fa-regular fa-heart"></i> Ma Sélection
                     </a>
                 </li>
                 <li class="nav_item">
-                    <a class="nav_link" href="register.html">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="#0a0a0a" viewBox="0 0 256 256"><path d="M96.26,37A8,8,0,0,1,102,27.29a104.11,104.11,0,0,1,52,0,8,8,0,0,1-2,15.75,8.15,8.15,0,0,1-2-.26,88,88,0,0,0-44,0A8,8,0,0,1,96.26,37ZM128,152a32,32,0,1,0-32-32A32,32,0,0,0,128,152Z"></path></svg>
-                        Inscription
-                    </a>
+                  <a href="mes-rdv.html" id="lien-mes-rdv" style="display:none;">Mes Rendez-vous</a>
+                </li>
+                <li class="nav_item">
+                    <a class="nav_link" href="login.html">Connexion</a>
+                </li>
+                <li class="nav_item">
+                    <a class="nav_link" href="register.html">Inscription</a>
                 </li>
             </ul>
-            
+
+            <a href="javascript:void(0);" class="menu_toggle_icon" id="mobile-menu-btn">
+                <i class="fa fa-bars" aria-hidden="true"></i>
+            </a>
         </div>
     </nav>
 
     <main class="main-wrapper">
+
         <section class="hero_section">
             <div class="padding-global">
                 <div class="container">
                     <div class="hero_components">
                         <h1 class="hero_h1">La Boite à Outils des RH</h1>
-                        <p class="hero_paragraph">Découvrez des solutions SIRH et des outils spécialisés sélectionnés pour booster votre quotidien RH en Côte d'Ivoire.</p>
-                        <div class="btn-group">
-                            <a href="#market" class="heor_btn1">Découvrez nos produits</a>
-                            <a href="register.vendeur.html" class="heor_btn2">Devenir vendeur</a>
+                        <p class="hero_paragraph">
+                            Découvrez des solutions SIRH et des outils spécialisés sélectionnés
+                            pour booster votre quotidien RH en Côte d'Ivoire.
+                        </p>
+
+                        <div class="search-wrapper">
+                            <div class="search-input-container">
+                                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                <input type="text" id="search-bar" class="search-bar" placeholder="Rechercher un outil RH...">
+                            </div>
+                            <button type="submit" class="search-btn">Rechercher</button>
                         </div>
                     </div>
                 </div>
@@ -71,60 +81,61 @@
         <section id="market" class="marketplace_section">
             <div class="padding-global">
                 <div class="container">
-                    <div class="market_content">
-                        <div class="market_sidebar">
-                            <div class="filters_content">
-                                <h3>Catégories</h3>
-                                <ul class="filters">
-                                    <li><label><input type="checkbox" data-category="recrutement"> Recrutement</label></li>
-                                    <li><label><input type="checkbox" data-category="formation"> Formation</label></li>
-                                    <li><label><input type="checkbox" data-category="performance"> Performance</label></li>
-                                    <li><label><input type="checkbox" data-category="marque-employeur"> Marque employeur</label></li>
-                                </ul>
-                            </div>
-                            <div class="trait_separateur"></div>
-                            <div class="filters_content">
-                                <h3>Type d’outil</h3>
-                                <ul class="filters">
-                                    <li><label><input type="checkbox" data-type="pdf"> PDF</label></li>
-                                    <li><label><input type="checkbox" data-type="word-excel"> Template Word / Excel</label></li>
-                                    <li><label><input type="checkbox" data-type="online"> Accès en ligne</label></li>
-                                </ul>
-                            </div>
-                            <div class="trait_separateur"></div>
-
-                    <div class="filters_content">
-                    <h3>Prix</h3>
-                    <ul class="filters">
-                        <li><label><input type="checkbox" data-price="0"> Gratuit</label></li>
-                        <li><label><input type="checkbox" data-price="1000-10000"> 1 000 – 10 000 FCFA</label></li>
-                        <li><label><input type="checkbox" data-price="10000-50000"> 10 000 – 50 000 FCFA</label></li>
-                        <li><label><input type="checkbox" data-price="premium"> Premium</label></li>
-                    </ul>
-                    </div>
-                        </div>
-
-                        <div class="market_main">
-                            <h2>Outils RH disponibles</h2>
-                            <div class="products" id="grille-produits">
-                                <p>Chargement des outils...</p>
-                            </div>
+                    <div class="market_main">
+                        <h2>Les dernières offres</h2>
+                        <div class="products" id="grille-produits">
+                            <p>Chargement des outils...</p>
                         </div>
                     </div>
                 </div>
             </div>
         </section>
 
+        <section class="boite_outils_section">
+            <div class="padding-global-outils">
+                <div class="container">
+                    <div class="boite_outils_components">
+                        <div class="outils_col1">
+                            <div class="outils_col1_heading">
+                                <h2>
+                                    La Boîte à Outils des RH, votre partenaire pour une gestion
+                                    RH modernisée et performante
+                                </h2>
+                                <p>
+                                    Que vous soyez à la recherche de systèmes de gestion des talents,
+                                    de plateformes d'apprentissage en ligne, de solutions d'évaluation
+                                    psychométrique ou de systèmes de gestion de la paie, notre marketplace
+                                    vous offre un accès direct aux innovations les plus récentes du secteur.
+                                    Chaque solution est accompagnée d'une description détaillée et de
+                                    toutes les informations pour prendre des décisions éclairées.
+                                </p>
+                            </div>
+                            <div class="outils_btn_grup">
+                                <a href="marketplace.html" class="outils_btn1">Parcourir nos offres RH</a>
+                                <a href="minscrire.html" class="outils_btn2">Je souhaite proposer une solution RH</a>
+                            </div>
+                        </div>
+
+                        <div class="outils_col2">
+                            <img src="images/l'équipe Cacao RH.avif" alt="L'équipe Cacao RH">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="separator-smaller"></div>
+
         <section class="newsletters">
             <div class="padding-global">
                 <div class="container">
                     <div class="newsleters_componenents">
                         <div class="col_left">
-                            <img src="images/logo-blanc-de-Cacao-RH.png" alt="Cacao RH White">
+                            <img src="images/logo-blanc-de-Cacao-RH.png" alt="Cacao RH">
                         </div>
                         <div class="col_middle">
-                            <h3>Nouveau sur la marketplace?</h3>
-                            <p>Inscrivez-vous pour recevoir nos meilleures offres!</p>
+                            <h3>Nouveau sur la marketplace ?</h3>
+                            <p>Inscrivez-vous pour recevoir nos meilleures offres !</p>
                             <form id="newsletter-form" class="newsletter-form">
                                 <input type="email" id="email-input" class="email-field" placeholder="votre@email.com" required>
                                 <button type="submit" class="submit-button">S'abonner</button>
@@ -138,106 +149,108 @@
     </main>
 
     <footer class="footer">
-        <div class="container">
-            <div class="footer_container">
-                <div class="footer_top">
-                    <div class="colonne1">
-
-                <h3>Plateforme</h3>
-
-                <ul>
-
-                <li class="colonne_item"><a href="">À propos</a></li>
-
-                <li class="colonne_item"><a href="">Comment ça marche</a></li>
-
-                <li class="colonne_item"><a href="">Devenir vendeur</a></li>
-
-                </ul>
-
-            </div>
-                    <div class="colonne2">
-
-                <h3>Support</h3>
-
-                <ul>
-
-                <li class="colonne_item"><a href="">Contact</a></li>
-
-                <li class="colonne_item"><a href="">FAQ</a></li>
-
-                <li class="colonne_item"><a href="">Conditions d’utilisation</a></li>
-
-                <li class="colonne_item"><a href="">Politique de confidentialité</a></li>
-
-                </ul>
-
-            </div>
-
-             <div class="colonne3">
-
-                <h3>Légal / confiance</h3>
-
-                <ul>
-
-                <li class="colonne_item"><a href="">Paiement sécurisé</a></li>
-
-                <li class="colonne_item"><a href="">Mentions légales</a></li>
-
-                </ul>
-
-            </div>
+        <div class="footer_container">
+            <div class="footer_top">
+                <div class="colonne1">
+                    <h3>Plateforme</h3>
+                    <ul>
+                        <li class="colonne_item"><a href="a-propos.html">À propos</a></li>
+                        <li class="colonne_item"><a href="comment-ca-marche.html">Comment ça marche</a></li>
+                        <li class="colonne_item"><a href="minscrire.html">Devenir prestataire</a></li>
+                    </ul>
                 </div>
-                <div class="footer_bottom">
-                    <div class="footer_bot_col1">
+                <div class="colonne2">
+                    <h3>Support</h3>
+                    <ul>
+                        <li class="colonne_item"><a href="contact.html">Contact</a></li>
+                        <li class="colonne_item"><a href="faq.html">FAQ</a></li>
+                        <li class="colonne_item"><a href="cgu.html">Conditions d'utilisation</a></li>
+                        <li class="colonne_item"><a href="confidentialite.html">Politique de confidentialité</a></li>
+                    </ul>
+                </div>
+                <div class="colonne3">
+                    <h3>Légal / Confiance</h3>
+                    <ul>
+                        <li class="colonne_item"><a href="paiement-securise.htm">Paiement sécurisé</a></li>
+                        <li class="colonne_item"><a href="mentions-legales.html">Mentions légales</a></li>
+                    </ul>
+                </div>
+            </div>
 
-                    <h3>RETROUVEZ-NOUS SUR</h3>
-
+            <div class="footer_bottom">
+                <div class="footer_bot_col1">
+                    <h3>Retrouvez-nous sur</h3>
                     <div class="reseaux">
-
-                       <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path></svg></a>
-
-                       <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg></a>
-
-                       <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"></path></svg></a>
-
-                       <a href=""><svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Zm-15.49,113a8,8,0,0,1-4.77,5.49c-31.65,12.22-85.48,12-86,12H128c-.54,0-54.33.2-86-12a8,8,0,0,1-4.77-5.49C34.8,173.39,32,156.57,32,128s2.8-45.39,5.16-54.47A8,8,0,0,1,41.93,68c30.52-11.79,81.66-12,85.85-12h.27c.54,0,54.38-.18,86,12a8,8,0,0,1,4.77,5.49C221.2,82.61,224,99.43,224,128S221.2,173.39,218.84,182.47Z"></path></svg></a>
-
+                        <a href="#" aria-label="Facebook">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm8,191.63V152h24a8,8,0,0,0,0-16H136V112a16,16,0,0,1,16-16h16a8,8,0,0,0,0-16H152a32,32,0,0,0-32,32v24H96a8,8,0,0,0,0,16h24v63.63a88,88,0,1,1,16,0Z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="Instagram">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="LinkedIn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M216,24H40A16,16,0,0,0,24,40V216a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V40A16,16,0,0,0,216,24Zm0,192H40V40H216V216ZM96,112v64a8,8,0,0,1-16,0V112a8,8,0,0,1,16,0Zm88,28v36a8,8,0,0,1-16,0V140a20,20,0,0,0-40,0v36a8,8,0,0,1-16,0V112a8,8,0,0,1,15.79-1.78A36,36,0,0,1,184,140ZM100,84A12,12,0,1,1,88,72,12,12,0,0,1,100,84Z"></path></svg>
+                        </a>
+                        <a href="#" aria-label="YouTube">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="44" height="44" fill="#f7f7f7" viewBox="0 0 256 256"><path d="M164.44,121.34l-48-32A8,8,0,0,0,104,96v64a8,8,0,0,0,12.44,6.66l48-32a8,8,0,0,0,0-13.32ZM120,145.05V111l25.58,17ZM234.33,69.52a24,24,0,0,0-14.49-16.4C185.56,39.88,131,40,128,40s-57.56-.12-91.84,13.12a24,24,0,0,0-14.49,16.4C19.08,79.5,16,97.74,16,128s3.08,48.5,5.67,58.48a24,24,0,0,0,14.49,16.41C69,215.56,120.4,216,127.34,216h1.32c6.94,0,58.37-.44,91.18-13.11a24,24,0,0,0,14.49-16.41c2.59-10,5.67-28.22,5.67-58.48S236.92,79.5,234.33,69.52Z"></path></svg>
+                        </a>
                     </div>
-
                 </div>
 
                 <div class="footer_bot_col2">
-
-                    <h3>MODES DE PAIEMENT ET LIVRAISON</h3>
-
+                    <h3>Modes de paiement</h3>
                     <div class="moyen_de_paiement">
-
-                        <a href=""></a>
-
-                        <a href=""></a>
-
-                        <a href=""></a>
-
-                        <a href=""></a>
-
+                        <a href="#"></a>
+                        <a href="#"></a>
+                        <a href="#"></a>
                     </div>
+                </div>
 
-                </div>
-                    <p>&copy; 2026 Cacao RH - Abidjan, Côte d'Ivoire</p>
-                </div>
+                <p>&copy; 2026 Cacao RH — Abidjan, Côte d'Ivoire</p>
             </div>
         </div>
     </footer>
 
+    <div id="modal-devis" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="fermerModal()">&times;</span>
+            <h2>Demande de devis personnalisé</h2>
+            <p id="service-nom-modal" style="color: var(--color-primary); font-weight: bold; margin-bottom: 20px;"></p>
+
+            <form id="form-devis">
+                <input type="hidden" id="service-id-modal">
+                <div class="champ2">
+                    <label>Décrivez votre besoin en quelques mots</label>
+                    <textarea id="projet-desc" placeholder="Ex: Accompagnement pour le recrutement de 5 commerciaux..." required></textarea>
+                </div>
+                <div class="champ2">
+                    <label>Taille de votre entreprise</label>
+                    <select id="taille-entreprise" class="select">
+                        <option value="pme">PME (1–50 employés)</option>
+                        <option value="eti">ETI (50–250 employés)</option>
+                        <option value="grand-groupe">Grand Groupe (+250)</option>
+                    </select>
+                </div>
+                <div class="champ2">
+                    <label>Votre numéro de téléphone (WhatsApp de préférence)</label>
+                    <input type="tel" id="client-tel" placeholder="+225 07..." required>
+                </div>
+                <button type="submit" class="submit_btn">Envoyer ma demande</button>
+            </form>
+        </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
     <script>
-        // Configuration Globale
         const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
         const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
         window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     </script>
-    <script src="auth.js"></script>
+
     <script src="script.js"></script>
+    <script src="auth.js"></script>
+    <script src="navbar.js"></script>
+
 </body>
 </html>

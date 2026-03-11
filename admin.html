@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin — Cacao RH</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="body-admin">
+
+    <div class="admin-wrapper">
+
+        <button id="toggle-admin-menu" class="mobile-only">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <aside class="admin-sidebar" id="admin-sidebar">
+            <div class="sidebar-header">
+                <h2>Cacao RH</h2>
+                <span>Administration</span>
+            </div>
+
+            <nav id="admin-nav">
+                <a href="#" class="nav-link active" data-target="section-stats">
+                    <i class="fa-solid fa-chart-line"></i> Statistiques
+                </a>
+                <a href="#" class="nav-link" data-target="section-validations">
+                    <i class="fa-solid fa-bell"></i> Validations
+                    <span id="badge-notif" class="badge">0</span>
+                </a>
+                <a href="#" class="nav-link" data-target="section-utilisateurs">
+                    <i class="fa-solid fa-users"></i> Utilisateurs
+                </a>
+                <a href="#" class="nav-link" data-target="section-categories">
+                    <i class="fa-solid fa-list"></i> Catégories
+                </a>
+                <a href="#" class="nav-link" data-target="section-unes">
+                    <i class="fa-solid fa-star"></i> Gestion des Unes
+                </a>
+                <a href="#" class="nav-link" data-target="section-annonce">
+                    <i class="fa-solid fa-bullhorn"></i> Annonce Pop-up
+                </a>
+                <a href="index.html" class="nav-link-return">
+                    <i class="fa-solid fa-house"></i> Retour au site
+                </a>
+                <a href="#" id="btn-deconnexion-admin" class="nav-link-logout text-danger mt-auto">
+                    <i class="fa-solid fa-power-off"></i> Déconnexion
+                </a>
+            </nav>
+        </aside>
+
+        <main class="admin-content">
+
+            <section id="section-stats" class="admin-section">
+                <header class="admin-header">
+                    <h1>Analyse des performances</h1>
+                    <p id="date-stats">Données actualisées en temps réel</p>
+                </header>
+
+                <div class="kpi-grid">
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-users"></i></div>
+                        <div class="kpi-info">
+                            <h4>Utilisateurs</h4>
+                            <div class="kpi-value-wrapper">
+                                <p id="total-users">0</p>
+                                <span id="trend-users" class="trend-indicator">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                        <div class="kpi-info">
+                            <h4>Demandes Devis</h4>
+                            <div class="kpi-value-wrapper">
+                                <p id="total-devis">0</p>
+                                <span id="trend-devis" class="trend-indicator">--</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-icon"><i class="fa-solid fa-eye"></i></div>
+                        <div class="kpi-info">
+                            <h4>Visites (Clics)</h4>
+                            <p id="total-vues">0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="admin-charts-section">
+                    <div class="chart-card">
+                        <h3>Activité par Catégorie (% des vues)</h3>
+                        <div class="chart-box">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <h3>Classement des Prestataires</h3>
+                        <div class="admin-table-container">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>Prestataire</th>
+                                        <th>Vues</th>
+                                        <th>Devis</th>
+                                        <th>Taux Conv.</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="top-vendeurs-full"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-validations" class="admin-section" style="display:none;">
+                <header class="admin-header">
+                    <h1>Centre de Validation</h1>
+                    <p>Approuvez les nouveaux comptes et les nouveaux services après vérification.</p>
+                </header>
+
+                <div class="admin-card-section">
+                    <h3><i class="fa-solid fa-user-check"></i> Comptes en attente d'activation</h3>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Nom & Email</th>
+                                    <th>Type choisi</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-validation-users"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <hr class="my-4">
+
+                <div class="admin-card-section">
+                    <h3><i class="fa-solid fa-briefcase"></i> Services en attente de modération</h3>
+                    <div class="admin-table-container">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Service / Prestataire</th>
+                                    <th>Catégorie</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tbody-validation-services"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <section id="section-utilisateurs" class="admin-section" style="display:none;">
+                <header class="admin-header">
+                    <h1>Gestion des Utilisateurs</h1>
+                </header>
+                <div class="admin-table-container admin-list-container">
+                    <table id="table-users" class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Nom</th>
+                                <th>Email</th>
+                                <th>Rôle</th>
+                                <th>Statut</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tbody-users"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="section-categories" class="admin-section" style="display:none;">
+                <div class="section-header">
+                    <h2>Gestion des Catégories Marketplace</h2>
+                    <button onclick="ajouterCategorie()" class="btn-main">＋ Ajouter une catégorie</button>
+                </div>
+                <div id="liste-categories-admin"></div>
+            </section>
+
+            <section id="section-unes" class="admin-section" style="display:none;">
+                <div class="section-header">
+                    <h1>Gestion des Produits à la Une</h1>
+                    <p>Activez le mode Premium pour mettre un expert en haut de la liste.</p>
+                </div>
+
+                <div class="table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Produit</th>
+                                <th>Vendeur</th>
+                                <th>Catégorie</th>
+                                <th>Statut Premium</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="liste-produits-unes"></tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section id="section-annonce" class="admin-section" style="display:none;">
+                <header class="admin-header">
+                    <h1>📢 Annonce Pop-up</h1>
+                    <p>Gérez les messages qui s'affichent à l'ouverture du site.</p>
+                    <button onclick="ouvrirModalAnnonce()" class="btn-main mt-3">
+                        <i class="fa-solid fa-plus"></i> Créer une nouvelle annonce
+                    </button>
+                </header>
+
+                <div class="admin-table-container">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Titre</th>
+                                <th>Statut</th>
+                                <th>Date de création</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="liste-annonces-admin"></tbody>
+                    </table>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script>
+        const SUPABASE_URL = 'https://awxbozjjqzmrdogysxnl.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF3eGJvempqcXptcmRvZ3lzeG5sIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjgxMzQ0MDAsImV4cCI6MjA4MzcxMDQwMH0.Yzl8ARyn7U435GTDSPE2SsvGE3cfXJh7bjpighdxts8';
+        window.supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    </script>
+    <script src="js/admin.js"></script>
+    <script src="navbar.js"></script>
+
+</body>
+</html>
